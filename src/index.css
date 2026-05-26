@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Overwrite Zinc scale with Sleek Interface dark elements */
+  --color-zinc-50: #0A0A0B; /* Force high-contrast dark space background as default / light fallback to look ultra sleek */
+  --color-zinc-100: #131316;
+  --color-zinc-150: #1C1C20;
+  --color-zinc-200: #222226;
+  --color-zinc-300: #3E3E43;
+  --color-zinc-400: #8E8E93;
+  --color-zinc-550: #A2A2A7;
+  --color-zinc-600: #B0B0B5;
+  --color-zinc-650: #C2C2C7;
+  --color-zinc-700: #D1D1D6;
+  --color-zinc-800: #3E3E43;
+  --color-zinc-850: #222226;
+  --color-zinc-900: #131316;
+  --color-zinc-905: #1C1C20;
+  --color-zinc-950: #0A0A0B;
+
+  /* Sleek Interface Pastel Glow Accent Variables */
+  --color-rose-50: rgba(176, 136, 249, 0.08); /* Lavender-tint transparent */
+  --color-rose-100: rgba(255, 209, 220, 0.15); /* Soft pink-tint */
+  --color-rose-300: #FFD1DC; /* Soft Pink / Rose */
+  --color-rose-350: #FFD1DC;
+  --color-rose-400: #C8ACFA;
+  --color-rose-450: #B088F9; /* Sleek Lavender Primary */
+  --color-rose-500: #B088F9; /* Sleek Lavender Primary */
+  --color-rose-505: #9C72EA;
+  --color-rose-550: #A87FF0;
+  --color-rose-600: #9366df;
+  --color-rose-955: #1A1A1C;
+}
+
+/* Custom gorgeous animation classes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scan {
+  0% { top: 0%; opacity: 0.1; }
+  50% { opacity: 1; }
+  100% { top: 100%; opacity: 0.1; }
+}
+
+@keyframes sliceLeft {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes sliceRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scan {
+  animation: scan 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-slice-left {
+  animation: sliceLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slice-right {
+  animation: sliceRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbar of filters on overflow */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Rounded mobile margins */
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Safe areas for floating navigation bar */
+.pb-safe {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom, 12px));
+}

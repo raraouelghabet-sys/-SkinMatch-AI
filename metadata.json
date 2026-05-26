@@ -1,0 +1,6 @@
+{
+  "name": "SkinMatch AI",
+  "description": "Application mobile premium de recommandations skincare personnalisées et d'analyse de peau par intelligence artificielle.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
